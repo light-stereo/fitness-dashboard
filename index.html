@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🏋️ Fitness Dashboard</h1>
+
+<div class="kpis">
+  <div class="card">Steps Avg <span id="avgSteps"></span></div>
+  <div class="card">Calories Avg <span id="avgCalories"></span></div>
+  <div class="card">Sleep Avg <span id="avgSleep"></span></div>
+  <div class="card">Total Steps <span id="totalSteps"></span></div>
+</div>
+
+<div class="charts">
+  <canvas id="stepsChart"></canvas>
+  <canvas id="caloriesChart"></canvas>
+  <canvas id="sleepChart"></canvas>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
