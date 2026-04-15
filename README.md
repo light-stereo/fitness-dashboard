@@ -1,24 +1,71 @@
-# Fitness Dashboard
+# Dashboard de Análisis de Hábitos Fitness
 
-Proyecto completo de análisis de hábitos (Data Analytics + Web).
+## Descripción
 
-## Incluye
-- Generación de dataset automático
-- ETL en Python
-- Dashboard interactivo
+Este proyecto es un dashboard interactivo de análisis de datos aplicado a hábitos fitness.
 
-## Ejecutar
+Permite visualizar y analizar información diaria como:
 
-1. Ejecuta:
-python etl_fitness.py
+- Pasos
+- Calorías
+- Horas de sueño
 
-2. Abre:
-index.html
+Combina un backend en Python con visualización en frontend, simulando un flujo real de trabajo de análisis de datos.
 
-## Tecnologías
-- Python (Pandas)
+---
+
+## Objetivo
+
+Muchas personas recopilan datos de salud, pero no saben interpretarlos.
+
+Este proyecto tiene como objetivo:
+
+- Procesar datos de hábitos
+- Generar métricas clave
+- Visualizar tendencias de forma clara e interactiva
+
+---
+
+## Tecnologías utilizadas
+
+### Backend
+- Python
+- Flask
+- Pandas
+
+### Frontend
+- HTML
+- CSS
+- JavaScript
 - Chart.js
-- HTML/CSS/JS
 
-## Autor
-Marileyssis Peña Aquino
+---
+
+## Estructura del proyecto
+fitness-dashboard/
+│
+├── backend/
+│ └── app.py
+│
+├── data/
+│ └── fitness_data.csv
+│
+├── frontend/
+│ ├── index.html
+│ ├── style.css
+│ └── script.js
+│
+└── README.md
+
+
+---
+
+## Cómo ejecutar el proyecto
+
+### 1. Iniciar el backend
+
+```bash
+cd backend
+python app.py
+
+http://127.0.0.1:5000
