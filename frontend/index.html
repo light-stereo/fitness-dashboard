@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Dashboard Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="header-title">🏋️ Fitness Dashboard</h1>
+        <div class="header-actions">
+          <span id="statusMessage" class="status-message hidden"></span>
+          <button id="themeToggle" class="btn-icon" title="Cambiar tema">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Controls -->
+      <section class="controls-section">
+        <div class="controls">
+          <div class="date-filter">
+            <label for="startDate">Desde</label>
+            <input type="date" id="startDate" class="input-date">
+          </div>
+          <div class="date-filter">
+            <label for="endDate">Hasta</label>
+            <input type="date" id="endDate" class="input-date">
+          </div>
+          <button onclick="filterData()" class="btn-primary">Filtrar</button>
+          <button onclick="resetData()" class="btn-secondary">Reset</button>
+          <button onclick="exportData()" class="btn-secondary">Exportar CSV</button>
+        </div>
+        <div class="chart-controls">
+          <label for="chartType">Tipo:</label>
+          <select id="chartType" onchange="changeChartType()" class="select">
+            <option value="line">Línea</option>
+            <option value="bar">Barras</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="kpis-section">
+        <div class="kpis-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">👣</div>
+            <div class="kpi-content">
+              <h3>Pasos Promedio</h3>
+              <p id="avgSteps">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🔥</div>
+            <div class="kpi-content">
+              <h3>Calorías Promedio</h3>
+              <p id="avgCalories">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">😴</div>
+            <div class="kpi-content">
+              <h3>Sueño Promedio</h3>
+              <p id="avgSleep">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-content">
+              <h3>Total Pasos</h3>
+              <p id="totalSteps">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🏆</div>
+            <div class="kpi-content">
+              <h3>Mejor Día</h3>
+              <p id="bestDay">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">⚠️</div>
+            <div class="kpi-content">
+              <h3>Días Baja Actividad</h3>
+              <p id="lowActivity">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📈</div>
+            <div class="kpi-content">
+              <h3>Días Alta Actividad</h3>
+              <p id="highActivity">--</p>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🎯</div>
+            <div class="kpi-content">
+              <h3>Progreso Objetivo</h3>
+              <p id="progress">--</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Summary -->
+      <section class="weekly-section">
+        <h2>Resumen Semanal</h2>
+        <div class="weekly-grid">
+          <div class="weekly-card">
+            <h4>Esta Semana</h4>
+            <p id="weeklySteps">-- pasos</p>
+          </div>
+          <div class="weekly-card">
+            <h4>Promedio Semanal</h4>
+            <p id="avgWeeklySteps">-- pasos</p>
+          </div>
+          <div class="weekly-card">
+            <h4>Tendencia</h4>
+            <p id="trend">--</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <section class="chart-section">
+        <div class="chart-container">
+          <canvas id="chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Low Performance Days -->
+      <section class="low-days-section">
+        <h2>Días de Bajo Rendimiento</h2>
+        <div id="lowDaysList" class="low-days-list">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Cargando datos...</p>
+    </div>
+
+    <!-- No Data Message -->
+    <div id="noData" class="no-data hidden">
+      <h2>No hay datos disponibles</h2>
+      <p id="noDataMessage">Verifica la conexión y asegúrate de que el servidor esté activo.</p>
+      <button id="retryButton" class="btn-primary btn-retry">Volver a intentar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
